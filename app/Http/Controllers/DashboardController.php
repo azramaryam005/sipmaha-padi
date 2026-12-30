@@ -39,6 +39,26 @@ class DashboardController extends Controller
             ->groupBy('jenis_hama.nama')
             ->get();
 
+        // Serangan berdasarkan tingkat keparahan
+        $seranganPerKeparahan = (clone $query)
+            ->whereIn('status', ['diterima', 'ditangani', 'selesai'])
+            ->select(
+                'tingkat_keparahan',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('tingkat_keparahan')
+            ->get();
+
+        // Serangan berdasarkan tingkat keparahan
+        $seranganPerKeparahan = (clone $query)
+            ->whereIn('status', ['diterima', 'ditangani', 'selesai'])
+            ->select(
+                'tingkat_keparahan',
+                DB::raw('COUNT(*) as total')
+            )
+            ->groupBy('tingkat_keparahan')
+            ->get();
+
         // Serangan per bulan (line chart, 6 bulan terakhir)
         $seranganPerBulan = (clone $query)
             ->whereIn('status', ['diterima', 'ditangani', 'selesai'])
@@ -88,9 +108,10 @@ class DashboardController extends Controller
             ->get();
 
         return view('dashboard.index', compact(
-            'totalLaporan', 'menungguVerif', 'diterimaCount', 'totalLuasHa',
-            'seranganPerHama', 'seranganPerBulan', 'seranganPerKecamatan',
-            'peringatan', 'laporanTerbaru'
-        ));
+        'totalLaporan', 'menungguVerif', 'diterimaCount', 'totalLuasHa',
+        'seranganPerHama', 'seranganPerKeparahan',
+        'seranganPerBulan', 'seranganPerKecamatan',
+        'peringatan', 'laporanTerbaru'
+    ));
     }
 }

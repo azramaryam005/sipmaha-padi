@@ -34,6 +34,9 @@ class PetaController extends Controller
         if ($request->filled('jenis_hama_id')) {
             $query->where('jenis_hama_id', $request->jenis_hama_id);
         }
+        if ($request->filled('tingkat_keparahan')) {
+        $query->where('tingkat_keparahan', $request->tingkat_keparahan);
+        }
         if ($request->filled('musim_tanam_id')) {
             $query->where('musim_tanam_id', $request->musim_tanam_id);
         }
